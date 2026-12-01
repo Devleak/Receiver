@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Grapy Receiver</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<section id="loginView" class="view active">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="logo-circle">G</div>
+            <h1>Grapy</h1>
+            <p class="brand-sub">Photo receiver</p>
+        </div>
+        <div id="stepEmail" class="step active">
+            <label for="emailInput">Email</label>
+            <input id="emailInput" type="email" placeholder="you@example.com"/>
+            <button id="sendCodeBtn" class="btn-primary">Send code</button>
+            <p id="emailError" class="error"></p>
+        </div>
+        <div id="stepOtp" class="step">
+            <p class="otp-hint">Code sent to <span id="otpEmail" class="accent"></span></p>
+            <div class="otp-inputs">
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+                <input class="otp-cell" type="text" inputmode="numeric" maxlength="1"/>
+            </div>
+            <button id="verifyBtn" class="btn-primary">Verify</button>
+            <button id="backToEmail" class="btn-text">Use a different email</button>
+            <p id="otpError" class="error"></p>
+        </div>
+    </div>
+</section>
+<section id="dashView" class="view">
+    <header class="dash-header">
+        <div class="header-left">
+            <div class="logo-circle small">G</div>
+            <h1>Grapy Receiver</h1>
+        </div>
+        <div class="header-right">
+            <span id="userEmail" class="user-email"></span>
+            <button id="logoutBtn" class="btn-text">Logout</button>
+        </div>
+    </header>
+    <main class="dash-main">
+        <aside class="devices-panel">
+            <h2 class="section-title">Devices</h2>
+            <div id="deviceList" class="device-list"><p class="muted">Loading…</p></div>
+            <button id="refreshBtn" class="btn-text refresh">Refresh</button>
+        </aside>
+        <section class="photos-panel">
+            <div class="photos-header">
+                <h2 id="photosTitle" class="section-title">Photos</h2>
+                <span id="photoCount" class="muted"></span>
+            </div>
+            <div id="photoGrid" class="photo-grid"><p class="muted center">Select a device</p></div>
+        </section>
+    </main>
+</section>
+<div id="lightbox" class="lightbox"><span id="lbClose" class="lb-close">×</span><img id="lbImg" src="" alt=""/></div>
+<script src="app.js"></script>
+</body>
+</html>
